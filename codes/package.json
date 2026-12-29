@@ -1,0 +1,1 @@
+{ "name": "game-codes", "private": true, "scripts": { "deploy": "wrangler deploy" }, "devDependencies": { "wrangler": "^4" } }

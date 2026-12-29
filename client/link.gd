@@ -15,6 +15,7 @@ var got_at := -1e9
 var busy := false
 var id := ""
 var list_done := false
+var listed_at := -1e9
 ## start looking. Call it once, when the menu opens
 func look(game_id: String) -> void:
 	id = game_id; var d = null
@@ -25,7 +26,10 @@ func look(game_id: String) -> void:
 		if d.get("net") is Dictionary: net = d.net
 		if d.get("games") is Array:
 			for g in d.games: if g is Dictionary and g.get("id") == id: info = g
+	if d is Dictionary: listed_at = _now()
 	list_done = true; looked.emit()
+## call before every host and join, and now and then while hosting: reads the list again if ours is over ten minutes old
+func again() -> void: if id != "" and list_done and _now() - listed_at > 600.0: await look(id)
 ## true when a newer build than ours is out
 func newer(build: int) -> bool: return _num(info.get("build")) > build and link() != ""
 func link() -> String: var u := str(info.get("page", "")); return u if u.begins_with("https://") else ""
@@ -35,7 +39,7 @@ func server_build() -> int: var s = info.get("server"); return _num(s.get("build
 func playtest() -> String:
 	var p = info.get("playtest"); return str(p.get("code", "")) if p is Dictionary else ""
 ## where join codes are looked up. Everybody has to use the same one, so it comes from the list
-func signaling(or_else: String) -> String: var u := str(net.get("signal", "")); return u if u.begins_with("wss://") else or_else
+func signaling(or_else := "") -> String: var u := _env("TT_SIGNAL_URL", str(net.get("signal", ""))); return u if u.begins_with("wss://") or OS.has_environment("TT_SIGNAL_URL") else or_else
 ## make sure the addresses for connecting are fresh. Never fails: without the relay it's a direct connection only
 func ready_ice() -> void:
 	while busy: await get_tree().process_frame
