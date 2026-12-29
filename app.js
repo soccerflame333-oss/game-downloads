@@ -10,7 +10,7 @@ const img = (g, i, first) => el('img', { src: BASE + g.pics[i], alt: (g.alts || 
 function show(g, n) {
   const ready = typeof g.url === 'string' && g.url.startsWith(FILES)
   const facts = [g.players, 'Windows', ready && size(g.bytes), ready && `version ${g.version}`, ready && day(g.date) && `updated ${day(g.date)}`].filter(Boolean).join(', ')
-  const button = ready ? el('a', { className: 'btn', href: g.url, textContent: `Download ${g.title}` }) : el('span', { className: 'btn off', textContent: 'Coming soon' })
+  const button = ready ? el('a', { className: 'btn', href: g.url, textContent: 'Download, try early' }) : el('span', { className: 'btn off', textContent: 'Coming soon' })
   const hero = el('div', { className: 'hero' })
   if (g.pics?.length) hero.append(img(g, 0, n === 0))
   hero.append(el('div', { className: 'words' }, el(n ? 'h2' : 'h1', { textContent: g.title }), el('p', { textContent: g.line }), el('div', { className: 'get' }, button, el('span', { textContent: facts }))))

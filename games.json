@@ -28,6 +28,27 @@
       "tips": ["Fill the watering can at the kitchen sink.", "Talk to the neighbors. Some of them buy once they know you.", "Slow down for speed bumps when the truck is loaded."],
       "page": "https://iridescent-raindrop-52f800.netlify.app/",
       "playtest": null
+    },
+    {
+      "id": "homestead-valley",
+      "title": "Homestead Valley",
+      "line": "Start with nothing but a weapon. Farm, fish, cook and tame animals, trade with the people in town, then clear the five floors of the Old Mine with your friends.",
+      "more": "Fight as a knight, an archer or an elementalist. Your weapon and armor together open up new ways of fighting.",
+      "note": "Early test build. Expect rough edges.",
+      "players": "1 to 4 players",
+      "version": "",
+      "protocol": "",
+      "date": "",
+      "bytes": 0,
+      "sha256": "",
+      "url": "",
+      "run": "HomesteadValley.exe",
+      "pics": ["pics/homestead-valley/town.jpg", "pics/homestead-valley/farm-animals.jpg", "pics/homestead-valley/mine.jpg", "pics/homestead-valley/sentinel-armor.jpg"],
+      "alts": ["A villager in a walled town with lit windows and mountains behind", "Hens, a goat and a sheep in a fenced pen", "A villager in a torchlit stone room of the Old Mine", "A knight in glowing horned armor standing in town"],
+      "join": ["Make your villager and choose Open your world. Press Esc to see how friends can join.", "Friends choose Join a friend. In the same house, they can type the address."],
+      "controls": [["WASD", "move"], ["E", "use, talk, farm, fish"], ["Left mouse", "use what's in your hand"], ["Right mouse", "block, aim or frost"], ["F", "dodge roll"], ["Q", "ability"], ["Tab", "your things"], ["Esc", "menu"]],
+      "tips": ["The line at the top right says what to try next.", "Cut tall grass to find wheat seeds.", "In the mine, hold Ctrl to walk quietly and fight one enemy at a time."],
+      "playtest": null
     }
   ]
 }
