@@ -2,7 +2,7 @@
   "format": 1,
   "net": {
     "signal": ["wss://0.peerjs.com/peerjs?key=peerjs"],
-    "relay": "https://after-hours-games.netlify.app/api/relay"
+    "relay": ""
   },
   "games": [
     {
