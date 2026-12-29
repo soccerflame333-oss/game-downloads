@@ -31,7 +31,7 @@
       "controls": [["WASD", "move"], ["E", "use, talk, set down"], ["F, held", "cut a plant"], ["B", "bolt things down"], ["Q", "pocket something"], ["L", "your levels"], ["P", "party menu"]],
       "tips": ["Fill the watering can at the kitchen sink.", "Talk to the neighbors. Some of them buy once they know you.", "Slow down for speed bumps when the truck is loaded."],
       "page": "https://iridescent-raindrop-52f800.netlify.app/",
-      "playtest": null
+      "playtest": {"code": "PLAYTEST"}
     },
     {
       "id": "homestead-valley",
