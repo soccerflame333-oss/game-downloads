@@ -53,6 +53,7 @@
       "join": ["Make your villager and choose Open your world. Press Esc to see how friends can join.", "Friends choose Join a friend. In the same house, they can type the address."],
       "controls": [["WASD", "move"], ["E", "use, talk, farm, fish"], ["Left mouse", "use what's in your hand"], ["Right mouse", "block, aim or frost"], ["F", "dodge roll"], ["Q", "ability"], ["Tab", "your things"], ["Esc", "menu"]],
       "tips": ["The line at the top right says what to try next.", "Cut tall grass to find wheat seeds.", "In the mine, hold Ctrl to walk quietly and fight one enemy at a time."],
+      "page": "https://iridescent-raindrop-52f800.netlify.app/",
       "playtest": null
     }
   ]
