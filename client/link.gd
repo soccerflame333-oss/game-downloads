@@ -58,6 +58,7 @@ func ready_ice() -> void:
 	if not has_relay and net.get("ice") is Array and net.ice.size():   # a relay with a fixed password comes straight from the list
 		ice = {"iceServers": _clean(net.ice)}; has_relay = ice.iceServers.any(func(x): return x.has("credential")); if net.get("nets") is Array: nets = net.nets
 		if has_relay: got_at = _now()
+	if has_relay: await _pin()
 	if not has_relay or _now() - got_at >= FRESH: got_at = _now() - FRESH + 300.0   # look again in five minutes
 	busy = false
 ## Pass every candidate and description through these four, both ways. With hide_home off they change nothing.
@@ -82,6 +83,21 @@ static func _ip(t: String) -> int:
 	var v := 0
 	for x in t.split("."): v = v * 256 + int(x)
 	return v
+## A relay's name can stand for several servers, and two players on different ones may not meet. So everybody takes the lowest address,
+## and all of that name's addresses count as the relay's own
+func _pin() -> void:
+	for x in ice.iceServers:
+		if not x.has("credential"): continue
+		for i in x.urls.size():
+			var u: String = x.urls[i]; var h := u.trim_prefix("turn:").get_slice("?", 0).get_slice(":", 0)
+			if h.is_valid_ip_address(): continue
+			var q := IP.resolve_hostname_queue_item(h, IP.TYPE_IPV4); var till := _now() + 4.0
+			while IP.get_resolve_item_status(q) == IP.RESOLVER_STATUS_WAITING and _now() < till: await get_tree().process_frame
+			var a := Array(IP.get_resolve_item_addresses(q)) if IP.get_resolve_item_status(q) == IP.RESOLVER_STATUS_DONE else []; IP.erase_resolve_item(q)
+			a = a.filter(func(t): return t.is_valid_ip_address() and not ":" in t); a.sort()
+			if a.is_empty(): continue
+			x.urls[i] = u.replace(h, a[0])
+			for t in a: if not in_nets(t): nets = nets + [t + "/32"]
 ## the connection add-on only speaks plain UDP to a relay, and port 53 is blocked by many home networks
 static func _clean(a: Array) -> Array:
 	var out := []
