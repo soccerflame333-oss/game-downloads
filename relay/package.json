@@ -1,0 +1,10 @@
+{
+  "name": "game-relay",
+  "private": true,
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4" },
+  "cloudflare": { "bindings": {
+    "TURN_KEY_ID": { "description": "The Turn Token ID that Cloudflare shows when you create a TURN app under Realtime." },
+    "TURN_KEY_SECRET": { "description": "The API Token shown beside it, once." }
+  } }
+}
