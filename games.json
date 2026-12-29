@@ -180,10 +180,10 @@
       "players": "1v1, 2v2 and private matches",
       "version": "",
       "protocol": "",
-      "date": "",
-      "bytes": 0,
-      "sha256": "",
-      "url": "",
+      "date": "2026-12-29",
+      "bytes": 140464060,
+      "sha256": "e6a5947fd124db8a15b4d4d9df262b9b050e997b52e9825606336c9bac7d852d",
+      "url": "https://github.com/soccerflame333-oss/game-downloads/releases/download/softcore-1/softcore-1.zip",
       "run": "Softcore.exe",
       "pics": [],
       "join": [
@@ -194,7 +194,8 @@
         "Your graphics card needs DirectX 12.",
         "Running slowly? Open Settings, Graphics and pick Competitive.",
         "A lit flashlight gives you away."
-      ]
+      ],
+      "build": 1
     },
     {
       "id": "drift-co-op",
