@@ -17,7 +17,10 @@ var id := ""
 var list_done := false
 ## start looking. Call it once, when the menu opens
 func look(game_id: String) -> void:
-	id = game_id; var d = await _load(_env("TT_LIST_URL", LIST), 6.0)
+	id = game_id; var d = null
+	for i in 3:   # a slow PC can spend the whole first try loading the menu
+		d = await _load(_env("TT_LIST_URL", LIST), 6.0); if d is Dictionary: break
+		await get_tree().create_timer(1.0).timeout
 	if d is Dictionary:
 		if d.get("net") is Dictionary: net = d.net
 		if d.get("games") is Array:
@@ -26,6 +29,8 @@ func look(game_id: String) -> void:
 ## true when a newer build than ours is out
 func newer(build: int) -> bool: return _num(info.get("build")) > build and link() != ""
 func link() -> String: var u := str(info.get("page", "")); return u if u.begins_with("https://") else ""
+## the newest build made for always-on machines
+func server_build() -> int: var s = info.get("server"); return _num(s.get("build")) if s is Dictionary else 0
 ## the code of the always-on world, or ""
 func playtest() -> String:
 	var p = info.get("playtest"); return str(p.get("code", "")) if p is Dictionary else ""
