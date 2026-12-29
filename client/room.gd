@@ -3,7 +3,9 @@ class_name GameRoom extends Node
 ## Shared by all our games: copy this file and link.gd as they are. The notes travel over the public PeerJS service.
 ## Host:  room.host()  or  room.host("MYCODE", secret)  -> opened(code), then note(from, kind, data) from each guest
 ## Guest: room.join("MYCODE")  -> opened(code), then send("", "offer", {...}). Only the guest sends the first offer
-## kind is "offer", "answer" or "candidate". data is any small Dictionary; notes arrive in the order they were sent.
+## Notes arrive in the order they were sent. The service only passes on real WebRTC notes, so data has a fixed shape:
+##   "offer", "answer":  {"sdp": text}. An offer may also carry {"extra": {...}}, such as the game's version
+##   "candidate":        {"candidate": text, "mid": text, "index": number}   (name, media and index in ice_candidate_created)
 signal opened(code: String)
 signal note(from: String, kind: String, data: Dictionary)   # from is the guest's id for a host, "" for a guest
 signal failed(why: String)   # plain words, fit to show a player. The room is closed by then
@@ -20,6 +22,8 @@ var _open := false
 var _was := false        # open at least once
 var _me := ""
 var _token := ""
+var _cid := ""
+var _cids := {}          # guest -> the connection they opened
 var _beat := 0.0
 var _retry := 0.0
 var _left := 0.0
@@ -37,11 +41,18 @@ func join(want: String) -> void:
 func send(to: String, kind: String, data: Dictionary) -> void:
 	if not _open: return
 	var dst := to if _hosting else prefix + code
-	_ws.send_text(JSON.stringify({"type": kind.to_upper(), "dst": dst, "payload": {"type": "data", "connectionId": "dc_room", "note": data}}))
+	if not _hosting and kind == "offer": _cid = "dc_" + _rand(10).to_lower()
+	var p := {"type": "data", "connectionId": _cids.get(to, "") if _hosting else _cid}
+	match kind:
+		"offer": p.merge({"sdp": {"type": kind, "sdp": str(data.get("sdp", ""))}, "label": p.connectionId, "reliable": true, "serialization": "binary"}); if data.has("extra"): p.metadata = data.extra
+		"answer": p.sdp = {"type": kind, "sdp": str(data.get("sdp", ""))}
+		"candidate": p.candidate = {"candidate": str(data.get("candidate", "")), "sdpMid": str(data.get("mid", "0")), "sdpMLineIndex": int(data.get("index", 0))}
+		_: push_error("room.gd can't send a note called " + kind); return
+	_ws.send_text(JSON.stringify({"type": kind.to_upper(), "dst": dst, "payload": p}))
 ## a host stays open for more friends. A guest closes this once the game connection is up
 func close() -> void:
 	if _ws: _ws.close()
-	_ws = null; _open = false; _was = false; _hosting = false; _retry = 0; _left = 0; code = ""
+	_ws = null; _open = false; _was = false; _hosting = false; _retry = 0; _left = 0; code = ""; _cids.clear()
 static func tidy(t: String) -> String: return t.to_upper().replace(" ", "").replace("-", "")
 static func good(t: String) -> bool:
 	if t.length() < 4 or t.length() > 10: return false
@@ -88,6 +99,12 @@ func _got(m: Dictionary) -> void:
 		"EXPIRE", "LEAVE": if not _hosting and str(m.get("src", prefix + code)) == prefix + code: _fail("Nobody is hosting with that code right now.")
 		"OFFER", "ANSWER", "CANDIDATE":
 			var src := str(m.get("src", "")); var p = m.get("payload")
-			if not p is Dictionary or not p.get("note") is Dictionary: return
-			if _hosting: note.emit(src, str(m.type).to_lower(), p.note)
-			elif src == prefix + code: note.emit("", str(m.type).to_lower(), p.note)
+			if not p is Dictionary: return
+			var d := {}; var k := str(m.type).to_lower(); var x = p.get("candidate" if k == "candidate" else "sdp")
+			if not x is Dictionary: return
+			if k == "candidate": d = {"candidate": str(x.get("candidate", "")), "mid": str(x.get("sdpMid", "0")), "index": int(x.get("sdpMLineIndex", 0))}
+			else: d = {"sdp": str(x.get("sdp", ""))}; if p.get("metadata") is Dictionary: d.extra = p.metadata
+			if _hosting:
+				if k == "offer": _cids[src] = str(p.get("connectionId", ""))
+				note.emit(src, k, d)
+			elif src == prefix + code: note.emit("", k, d)
