@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "net": {
+    "signal": ["wss://0.peerjs.com/peerjs?key=peerjs"],
+    "relay": "https://after-hours-games.netlify.app/api/relay"
+  },
+  "games": [
+    {
+      "id": "dark-rp",
+      "title": "Dark RP",
+      "line": "Run a shady business out of a run-down house with up to six friends. Grow it, bag it, load it in the truck and try not to lose it on a speed bump.",
+      "more": "Everything is a real object you can pick up, stack, drop or steal. When the work is done, sit on the couch and put YouTube on the TV.",
+      "note": "Drug theme, made for adults. Every recipe is made up.",
+      "players": "1 to 6 players",
+      "version": "",
+      "protocol": "",
+      "date": "",
+      "bytes": 0,
+      "sha256": "",
+      "url": "",
+      "run": "WeedTest.exe",
+      "pics": ["pics/dark-rp/street.jpg", "pics/dark-rp/truck.jpg", "pics/dark-rp/couch.jpg", "pics/dark-rp/garage.jpg", "pics/dark-rp/shops.jpg"],
+      "alts": ["A quiet street of small houses at sunset", "A rusty red pickup parked outside an open garage", "A plaid couch with pizza and soda on the table", "A garage with three money printers on the floor", "A bus stop across from a pink pawn shop"],
+      "join": ["One person picks Host a game. A 5-character code shows in the top right.", "Everyone else types that code and picks Join."],
+      "controls": [["WASD", "move"], ["E", "use, talk, set down"], ["F, held", "cut a plant"], ["B", "bolt things down"], ["Q", "pocket something"], ["L", "your levels"], ["P", "party menu"]],
+      "tips": ["Fill the watering can at the kitchen sink.", "Talk to the neighbors. Some of them buy once they know you.", "Slow down for speed bumps when the truck is loaded."],
+      "playtest": null
+    }
+  ]
+}
