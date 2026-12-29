@@ -23,7 +23,9 @@ func look(game_id: String) -> void:
 		d = await _load(_env("TT_LIST_URL", LIST), 6.0); if d is Dictionary: break
 		await get_tree().create_timer(1.0).timeout
 	if d is Dictionary:
-		if d.get("net") is Dictionary: net = d.net
+		if d.get("net") is Dictionary:
+			if str(d.net.get("ice")) != str(net.get("ice")) or str(d.net.get("nets")) != str(net.get("nets")): got_at = -1e9; has_relay = false   # the relay moved, so don't hold on to the old one
+			net = d.net
 		if d.get("games") is Array:
 			for g in d.games: if g is Dictionary and g.get("id") == id: info = g
 	if d is Dictionary: listed_at = _now()
