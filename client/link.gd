@@ -6,7 +6,7 @@ const LIST := "https://raw.githubusercontent.com/soccerflame333-oss/game-downloa
 const STUN := {"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}, {"urls": ["stun:stun.cloudflare.com:3478"]}]}
 const FRESH := 6 * 3600.0
 var info := {}           # this game's row in the list
-var net := {}            # {"signal": address, "relay": address}
+var net := {}            # {"signal": address, "relay": address} and maybe {"ice": [...], "nets": [...]}
 var ice: Dictionary = STUN
 var has_relay := false
 var nets: Array = []     # where relay addresses live
@@ -49,6 +49,9 @@ func ready_ice() -> void:
 		if d is Dictionary and d.get("iceServers") is Array and d.iceServers.size():
 			ice = {"iceServers": _clean(d.iceServers)}; has_relay = bool(d.get("relay", false)); if d.get("nets") is Array: nets = d.nets
 			if has_relay: got_at = _now()
+	if not has_relay and net.get("ice") is Array and net.ice.size():   # a relay with a fixed password comes straight from the list
+		ice = {"iceServers": _clean(net.ice)}; has_relay = ice.iceServers.any(func(x): return x.has("credential")); if net.get("nets") is Array: nets = net.nets
+		if has_relay: got_at = _now()
 	if not has_relay or _now() - got_at >= FRESH: got_at = _now() - FRESH + 300.0   # look again in five minutes
 	busy = false
 ## Pass every candidate and description through these four, both ways. With hide_home off they change nothing.
