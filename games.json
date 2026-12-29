@@ -4,15 +4,29 @@
     "signal": "wss://game-codes.after-hours-games.workers.dev",
     "relay": "",
     "ice": [
-      { "urls": ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] },
-      { "urls": ["turn:62.210.205.50:3478"], "username": "000000002113931177", "credential": "jPTYCsDCmIF1chejlz6VqmX8HpM=" }
+      {
+        "urls": [
+          "stun:stun.l.google.com:19302",
+          "stun:stun.cloudflare.com:3478"
+        ]
+      },
+      {
+        "urls": [
+          "turn:62.210.205.50:3478"
+        ],
+        "username": "000000002113931177",
+        "credential": "jPTYCsDCmIF1chejlz6VqmX8HpM="
+      }
     ],
-    "nets": ["62.210.205.50/32", "51.158.147.206/32"]
+    "nets": [
+      "62.210.205.50/32",
+      "51.158.147.206/32"
+    ]
   },
   "games": [
     {
       "id": "dark-rp",
-      "title": "Dark RP",
+      "title": "Vitality Empire",
       "line": "Run a shady business out of a run-down house with your friends. Grow it, bag it, load it in the truck and try not to lose it on a speed bump.",
       "more": "Everything is a real object you can pick up, stack, drop or steal. When the work is done, sit on the couch and put YouTube on the TV.",
       "note": "Drug theme, made for adults. Every recipe is made up.",
@@ -25,19 +39,70 @@
       "sha256": "ba02f538f9a08db9d4d58e171a60a4843effede6ff1276fb7accfbc361053d3a",
       "url": "https://github.com/soccerflame333-oss/game-downloads/releases/download/dark-rp-5/dark-rp-5.zip",
       "run": "WeedTest.exe",
-      "pics": ["pics/dark-rp/street.jpg", "pics/dark-rp/truck.jpg", "pics/dark-rp/couch.jpg", "pics/dark-rp/garage.jpg", "pics/dark-rp/shops.jpg"],
-      "alts": ["A quiet street of small houses at sunset", "A rusty red pickup parked outside an open garage", "A plaid couch with pizza and soda on the table", "A garage with three money printers on the floor", "A bus stop across from a pink pawn shop"],
-      "join": ["One person picks Host a game. A 5-character code shows in the top right.", "Everyone else types that code and picks Join."],
-      "controls": [["WASD", "move"], ["E", "use, talk, set down"], ["F, held", "cut a plant"], ["B", "bolt things down"], ["Q", "pocket something"], ["L", "your levels"], ["P", "party menu"]],
-      "tips": ["Fill the watering can at the kitchen sink.", "Talk to the neighbors. Some of them buy once they know you.", "Slow down for speed bumps when the truck is loaded."],
+      "pics": [
+        "pics/dark-rp/street.jpg",
+        "pics/dark-rp/truck.jpg",
+        "pics/dark-rp/couch.jpg",
+        "pics/dark-rp/garage.jpg",
+        "pics/dark-rp/shops.jpg"
+      ],
+      "alts": [
+        "A quiet street of small houses at sunset",
+        "A rusty red pickup parked outside an open garage",
+        "A plaid couch with pizza and soda on the table",
+        "A garage with three money printers on the floor",
+        "A bus stop across from a pink pawn shop"
+      ],
+      "join": [
+        "One person picks Host a game. A 5-character code shows in the top right.",
+        "Everyone else types that code and picks Join."
+      ],
+      "controls": [
+        [
+          "WASD",
+          "move"
+        ],
+        [
+          "E",
+          "use, talk, set down"
+        ],
+        [
+          "F, held",
+          "cut a plant"
+        ],
+        [
+          "B",
+          "bolt things down"
+        ],
+        [
+          "Q",
+          "pocket something"
+        ],
+        [
+          "L",
+          "your levels"
+        ],
+        [
+          "P",
+          "party menu"
+        ]
+      ],
+      "tips": [
+        "Fill the watering can at the kitchen sink.",
+        "Talk to the neighbors. Some of them buy once they know you.",
+        "Slow down for speed bumps when the truck is loaded.",
+        "Playing alone? Pick Join the playtest in the menu to try the shared world."
+      ],
       "page": "https://iridescent-raindrop-52f800.netlify.app/",
-      "playtest": {"code": "PLAYTEST"}
+      "playtest": {
+        "code": "PLAYTEST"
+      }
     },
     {
       "id": "homestead-valley",
       "title": "Homestead Valley",
-      "line": "Start with nothing but a weapon. Farm, fish, cook and tame animals, trade with the people in town, then clear the five floors of the Old Mine with your friends.",
-      "more": "Fight as a knight, an archer or an elementalist. Your weapon and armor together open up new ways of fighting.",
+      "line": "Farm life in third person, with real danger under the hill. Farm, fish, cook and tame animals, then take your friends into the Old Mine and fight for its boss.",
+      "more": "The mine's floors are shuffled on every visit. Your weapon and your armor together decide your subclass, so the gear you find changes how you fight.",
       "note": "Early test build. Expect rough edges.",
       "players": "1 to 4 players",
       "version": "0.8.2",
@@ -48,13 +113,187 @@
       "sha256": "98f5011d2c272c28f8ec456fdaef8346fcf4cc34ba1ee83ee88248f692e9daca",
       "url": "https://github.com/soccerflame333-oss/game-downloads/releases/download/homestead-valley-802/HomesteadValley-0.8.2-windows.zip",
       "run": "HomesteadValley.exe",
-      "pics": ["pics/homestead-valley/town.jpg", "pics/homestead-valley/farm-animals.jpg", "pics/homestead-valley/mine.jpg", "pics/homestead-valley/sentinel-armor.jpg"],
-      "alts": ["A villager in a walled town with lit windows and mountains behind", "Hens, a goat and a sheep in a fenced pen", "A villager in a torchlit stone room of the Old Mine", "A knight in glowing horned armor standing in town"],
-      "join": ["Make your villager and choose Open your world. Press Esc to see how friends can join.", "Friends choose Join a friend. In the same house, they can type the address."],
-      "controls": [["WASD", "move"], ["E", "use, talk, farm, fish"], ["Left mouse", "use what's in your hand"], ["Right mouse", "block, aim or frost"], ["F", "dodge roll"], ["Q", "ability"], ["Tab", "your things"], ["Esc", "menu"]],
-      "tips": ["The line at the top right says what to try next.", "Cut tall grass to find wheat seeds.", "In the mine, hold Ctrl to walk quietly and fight one enemy at a time."],
+      "pics": [
+        "pics/homestead-valley/town.jpg",
+        "pics/homestead-valley/farm-animals.jpg",
+        "pics/homestead-valley/mine.jpg",
+        "pics/homestead-valley/sentinel-armor.jpg"
+      ],
+      "alts": [
+        "A villager in a walled town with lit windows and mountains behind",
+        "Hens, a goat and a sheep in a fenced pen",
+        "A villager in a torchlit stone room of the Old Mine",
+        "A knight in glowing horned armor standing in town"
+      ],
+      "join": [
+        "Make your villager and choose Open your world. Press Esc to see how friends can join.",
+        "Friends choose Join a friend. In the same house, they can type the address."
+      ],
+      "controls": [
+        [
+          "WASD",
+          "move"
+        ],
+        [
+          "E",
+          "use, talk, farm, fish"
+        ],
+        [
+          "Left mouse",
+          "use what's in your hand"
+        ],
+        [
+          "Right mouse",
+          "block, aim or frost"
+        ],
+        [
+          "F",
+          "dodge roll"
+        ],
+        [
+          "Q",
+          "ability"
+        ],
+        [
+          "Tab",
+          "your things"
+        ],
+        [
+          "Esc",
+          "menu"
+        ]
+      ],
+      "tips": [
+        "The line at the top right says what to try next.",
+        "Cut tall grass to find wheat seeds.",
+        "In the mine, hold Ctrl to walk quietly and fight one enemy at a time."
+      ],
       "page": "https://iridescent-raindrop-52f800.netlify.app/",
       "playtest": null
+    },
+    {
+      "id": "softcore",
+      "title": "Softcore",
+      "by": "Made by a friend of the studio",
+      "line": "A fast 1v1 airsoft game. Build your replica at the gunsmith bench, dial in the hop-up and put BBs on target before the other side does.",
+      "more": "Fight over flags, plant or defuse the bomb, or practice against bots. BBs climb, drop and drift like the real thing, and your parts change how they fly.",
+      "players": "1v1, 2v2 and private matches",
+      "version": "",
+      "protocol": "",
+      "date": "",
+      "bytes": 0,
+      "sha256": "",
+      "url": "",
+      "run": "Softcore.exe",
+      "pics": [],
+      "join": [
+        "Open Party at the top of the menu. Internet should be selected.",
+        "Type your friend's code and click Join, then click Ready."
+      ],
+      "tips": [
+        "Your graphics card needs DirectX 12.",
+        "Running slowly? Open Settings, Graphics and pick Competitive.",
+        "A lit flashlight gives you away."
+      ]
+    },
+    {
+      "id": "drift-co-op",
+      "title": "Drift Co-op",
+      "line": "Link up and slide. Pick from 41 cars, build yours in the garage and drift door to door with a friend.",
+      "more": "It runs right in Chrome or Edge with nothing to install. Play online with a 5-character code, or together on one PC.",
+      "players": "1 to 2 players",
+      "play": "play/drift-co-op/",
+      "pics": [
+        "pics/drift-co-op/drift.jpg",
+        "pics/drift-co-op/garage.jpg",
+        "pics/drift-co-op/cars.jpg",
+        "pics/drift-co-op/corner.jpg"
+      ],
+      "join": [
+        "Pick Play online with a friend and send them the 5-character code.",
+        "You both need the same version."
+      ],
+      "tips": [
+        "Plays best on a PC with a keyboard.",
+        "The garage has 127 options to try.",
+        "If it runs slowly, turn on graphics acceleration in your browser's settings."
+      ],
+      "alts": [
+        "A red car sliding through a dockside corner",
+        "The garage with a purple and teal car",
+        "All 41 cars in rows",
+        "A red car leaving tire marks on the track"
+      ],
+      "controls": [
+        [
+          "W",
+          "gas"
+        ],
+        [
+          "A and D",
+          "steer"
+        ],
+        [
+          "Space",
+          "kick the back out"
+        ]
+      ]
+    },
+    {
+      "id": "emberwick",
+      "on": "phone",
+      "title": "Emberwick Rummy",
+      "line": "Cosy rummy in a snowy elf village. Win rounds to light the lamps in six painted villages and unlock a Christmas story.",
+      "players": "You against 1 to 3 elves",
+      "play": "play/emberwick/",
+      "pics": [
+        "pics/emberwick/table.jpg"
+      ],
+      "alts": [
+        "A hand of cards under a snowy village square"
+      ]
+    },
+    {
+      "id": "sleep-skiing",
+      "on": "phone",
+      "title": "Sleep Skiing",
+      "line": "Ski a dream in striped pajamas. Flick to jump, spin and flip down one giant mountain while the moon smiles and the colors get stranger.",
+      "players": "1 player",
+      "play": "play/sleep-skiing/",
+      "pics": [
+        "pics/sleep-skiing/run.jpg"
+      ],
+      "alts": [
+        "A skier in striped pajamas heading toward a smiling moon"
+      ]
+    },
+    {
+      "id": "dukes",
+      "on": "phone",
+      "title": "Dukes!",
+      "line": "Race your three dukes to the throne room. Draw a card, slide down the rapids and send your rivals back to camp.",
+      "players": "You against 3 rivals",
+      "play": "play/dukes/",
+      "pics": [
+        "pics/dukes/board.jpg"
+      ],
+      "alts": [
+        "A carved wooden board with four teams of little dukes"
+      ]
+    },
+    {
+      "id": "gobblewell",
+      "on": "phone",
+      "title": "Gobblewell",
+      "line": "You are Pip, a small well with a big appetite. Swallow the little things, grow, then swallow the barn.",
+      "players": "1 player",
+      "play": "play/gobblewell/",
+      "pics": [
+        "pics/gobblewell/home.jpg"
+      ],
+      "alts": [
+        "A stone well with big eyes in the middle of a farm"
+      ]
     }
   ]
 }
